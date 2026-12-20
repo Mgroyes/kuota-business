@@ -1,0 +1,1257 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Kuota Business · Crédito para empresas</title>
+    <meta
+      name="description"
+      content="Kuota Business: solicita financiación empresarial con un proceso claro, digital y acompañado. Prototipo navegable de UX/UI."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 rx=%2710%27 fill=%27%2315213E%27/%3E%3Crect x=%278%27 y=%2722%27 width=%275.5%27 height=%2710%27 rx=%272.7%27 fill=%27%232EC5B6%27/%3E%3Crect x=%2716%27 y=%2716%27 width=%275.5%27 height=%2716%27 rx=%272.7%27 fill=%27%232EC5B6%27/%3E%3Crect x=%2724.5%27 y=%2714%27 width=%275.5%27 height=%2718%27 rx=%272.7%27 fill=%27%23FFB206%27/%3E%3C/svg%3E"
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />
+        <path d="M9 12l2 2 4-4" />
+      </symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24">
+        <path d="M13 2L4 14h7l-1 8 9-12h-7z" />
+      </symbol>
+      <symbol id="i-users" viewBox="0 0 24 24">
+        <circle cx="9" cy="8" r="3.5" />
+        <path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" />
+        <path d="M16 4.6a3.5 3.5 0 010 6.8M18 14.4c2 .7 3.5 2.6 3.5 5.6" />
+      </symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24">
+        <path
+          d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"
+        />
+      </symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24">
+        <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+      </symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24">
+        <path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.3A8 8 0 1121 12z" />
+        <path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" />
+      </symbol>
+      <symbol id="i-doc" viewBox="0 0 24 24">
+        <path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z" />
+        <path d="M14 3v5h5M9 13h6M9 17h4" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M8 12.5l3 3 5-6" />
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v5M12 8h.01" />
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </symbol>
+      <symbol id="i-laptop" viewBox="0 0 24 24">
+        <rect x="4" y="5" width="16" height="11" rx="2" />
+        <path d="M2 20h20" />
+      </symbol>
+      <symbol id="i-head" viewBox="0 0 24 24">
+        <path d="M4 14v-2a8 8 0 0116 0v2" />
+        <rect x="3" y="14" width="4" height="6" rx="1.5" />
+        <rect x="17" y="14" width="4" height="6" rx="1.5" />
+      </symbol>
+      <symbol id="i-logo" viewBox="0 0 40 40">
+        <rect width="40" height="40" rx="10" fill="#15213E" />
+        <rect x="8" y="22" width="5.5" height="10" rx="2.7" fill="#2EC5B6" />
+        <rect x="16" y="16" width="5.5" height="16" rx="2.7" fill="#2EC5B6" />
+        <rect x="24.5" y="14" width="5.5" height="18" rx="2.7" fill="#FFB206" />
+        <circle cx="27.2" cy="8.6" r="2.9" fill="#FFB206" />
+      </symbol>
+    </svg>
+
+    <!-- ==================== LANDING ==================== -->
+    <header>
+      <div class="wrap nav">
+        <a class="logo" href="#top" aria-label="Kuota Business"
+          ><svg width="36" height="36"><use href="#i-logo" /></svg
+          ><span>kuota<small>BUSINESS</small></span></a
+        >
+        <ul id="menu">
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#requisitos">Requisitos</a></li>
+          <li><a href="#acompanamiento">Acompañamiento</a></li>
+          <li><a href="#preguntas">Preguntas frecuentes</a></li>
+        </ul>
+        <a class="btn btn-y" href="#solicitar">Solicitar financiación</a>
+        <button
+          class="burger"
+          id="burger"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+        >
+          <svg class="ic"><use href="#i-doc" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="hero">
+        <div class="wrap">
+          <div>
+            <h1>Haz crecer tu empresa. Nosotros te <em>acompañamos.</em></h1>
+            <p class="lead">
+              Conoce una nueva forma de solicitar financiación: organiza tu
+              información, reúne tus documentos y sigue cada etapa desde un solo
+              lugar, con acompañamiento cuando lo necesites.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-y" href="#solicitar">Solicitar financiación</a>
+              <a class="btn btn-o" href="#como-funciona"
+                >Conoce cómo funciona</a
+              >
+            </div>
+            <div class="tags">
+              <span
+                ><svg class="ic"><use href="#i-laptop" /></svg>Digital</span
+              >
+              <span
+                ><svg class="ic"><use href="#i-head" /></svg
+                >Acompañamiento</span
+              >
+              <span
+                ><svg class="ic"><use href="#i-chart" /></svg>Seguimiento</span
+              >
+            </div>
+            <p class="legal">
+              La solicitud está sujeta a evaluación y a las condiciones del
+              producto. Iniciar el proceso no garantiza la aprobación del
+              crédito.
+            </p>
+          </div>
+          <div
+            class="mock"
+            aria-label="Vista de ejemplo del espacio de solicitud"
+          >
+            <div class="mock-h">
+              <div>
+                <b>Mi solicitud de crédito</b
+                ><small>Panadería Los Andes S.A.S.</small>
+              </div>
+              <span class="pill">En curso</span>
+            </div>
+            <div class="bar"><i></i></div>
+            <div class="bar-l"><span>Paso 3 de 5</span><span>60 %</span></div>
+            <div class="row ok2">
+              <svg class="ic"><use href="#i-check" /></svg>Información de la
+              empresa<span class="st ok">Completo</span>
+            </div>
+            <div class="row ok2">
+              <svg class="ic"><use href="#i-check" /></svg>RUT y Cámara de
+              Comercio<span class="st ok">Cargado</span>
+            </div>
+            <div class="row w2">
+              <svg class="ic"><use href="#i-clock" /></svg>Estados
+              financieros<span class="st wait">Lo aporta tu contador</span>
+            </div>
+            <div class="team">
+              <span style="display: flex; padding-right: 14px"
+                ><span class="av" style="background: #2ec5b6">MR</span
+                ><span class="av" style="background: #ffb206">CG</span
+                ><span class="av" style="background: #cbd5e6">+1</span></span
+              >
+              Tu equipo ya participa
+            </div>
+            <div class="float">
+              <svg class="ic"><use href="#i-chat" /></svg>¿Dudas? Habla con un
+              asesor
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section>
+        <div class="wrap">
+          <div class="head">
+            <h2>
+              Tu empresa no trabaja sola. Tu financiación tampoco debería
+              hacerlo.
+            </h2>
+            <p>
+              Solicitar financiación puede involucrar información contable,
+              documentos y a varias personas de tu equipo. Por eso creamos una
+              experiencia que te permite organizar todo el proceso y avanzar con
+              mayor claridad.
+            </p>
+          </div>
+          <div class="grid4">
+            <div class="card">
+              <div class="ico">
+                <svg class="ic"><use href="#i-folder" /></svg>
+              </div>
+              <h3>Toda tu información organizada</h3>
+              <p>
+                Consulta los datos y documentos de tu solicitud en un mismo
+                espacio.
+              </p>
+            </div>
+            <div class="card">
+              <div class="ico">
+                <svg class="ic"><use href="#i-users" /></svg>
+              </div>
+              <h3>Tu equipo puede participar</h3>
+              <p>
+                Invita a tu contador o a las personas que deban aportar
+                información.
+              </p>
+            </div>
+            <div class="card">
+              <div class="ico">
+                <svg class="ic"><use href="#i-chart" /></svg>
+              </div>
+              <h3>Conoce el avance de tu solicitud</h3>
+              <p>
+                Consulta los pendientes, las actualizaciones y los próximos
+                pasos.
+              </p>
+            </div>
+            <div class="card">
+              <div class="ico">
+                <svg class="ic"><use href="#i-head" /></svg>
+              </div>
+              <h3>Acompañamiento cuando lo necesites</h3>
+              <p>
+                Si tienes preguntas, podrás pedir orientación durante el
+                proceso.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="steps-s" id="como-funciona">
+        <div class="wrap">
+          <div class="head">
+            <h2>De la primera solicitud a una decisión, paso a paso.</h2>
+            <p>
+              Conoce las etapas del proceso y avanza a tu ritmo, con información
+              clara sobre lo que necesitas completar.
+            </p>
+          </div>
+          <ol class="steps">
+            <li>
+              <h3>Cuéntanos sobre tu empresa</h3>
+              <p>
+                Registra la información básica de tu negocio y tus necesidades
+                de financiación.
+              </p>
+            </li>
+            <li>
+              <h3>Organiza tu documentación</h3>
+              <p>
+                Consulta los documentos solicitados y cárgalos de forma digital.
+              </p>
+            </li>
+            <li>
+              <h3>Involucra a tu equipo</h3>
+              <p>
+                Invita a tu contador o colaboradores para completar la
+                información que corresponda.
+              </p>
+            </li>
+            <li>
+              <h3>Haz seguimiento</h3>
+              <p>
+                Consulta el estado de tu solicitud y atiende los requerimientos
+                adicionales.
+              </p>
+            </li>
+            <li>
+              <h3>Conoce el resultado</h3>
+              <p>
+                Recibe información sobre la decisión y los siguientes pasos.
+              </p>
+            </li>
+          </ol>
+          <div class="center">
+            <a class="btn btn-n" href="#solicitar">Comenzar mi solicitud</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="requisitos">
+        <div class="wrap req">
+          <div class="head">
+            <h2>Prepara tu empresa para solicitar financiación.</h2>
+            <p>
+              Para conocer la situación de tu empresa y evaluar tu solicitud,
+              puede ser necesario contar con información legal, tributaria y
+              financiera. Los documentos pueden variar según las características
+              de tu empresa y las condiciones del producto.
+            </p>
+          </div>
+          <div class="docs">
+            <div class="doc">
+              <svg class="ic"><use href="#i-doc" /></svg>
+              <div>
+                <b>RUT</b><span>Registro Único Tributario de la empresa.</span>
+              </div>
+            </div>
+            <div class="doc">
+              <svg class="ic"><use href="#i-doc" /></svg>
+              <div>
+                <b>Certificado de existencia y representación legal</b
+                ><span
+                  >Expedido por la Cámara de Comercio, cuando corresponda.</span
+                >
+              </div>
+            </div>
+            <div class="doc">
+              <svg class="ic"><use href="#i-doc" /></svg>
+              <div>
+                <b>Estados financieros</b
+                ><span
+                  >Balance general, estado de resultados y notas, según lo
+                  solicitado.</span
+                >
+              </div>
+            </div>
+            <div class="doc">
+              <svg class="ic"><use href="#i-doc" /></svg>
+              <div>
+                <b>Declaración de renta</b
+                ><span
+                  >Información tributaria de los períodos que se
+                  requieran.</span
+                >
+              </div>
+            </div>
+            <div class="doc">
+              <svg class="ic"><use href="#i-doc" /></svg>
+              <div>
+                <b>Composición accionaria</b
+                ><span
+                  >Información sobre los socios y su participación, cuando
+                  aplique.</span
+                >
+              </div>
+            </div>
+            <div class="doc">
+              <svg class="ic"><use href="#i-doc" /></svg>
+              <div>
+                <b>Identificación del representante legal</b
+                ><span>Documento de identidad y datos de contacto.</span>
+              </div>
+            </div>
+            <div class="note">
+              <svg class="ic"><use href="#i-info" /></svg>
+              <p>
+                <b>Ten en cuenta.</b> Dependiendo de la evaluación, también
+                podrían solicitarse extractos bancarios, certificaciones
+                bancarias, información de accionistas u otros soportes
+                financieros. No todos los documentos serán necesarios para todas
+                las empresas.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="paths" id="acompanamiento">
+        <div class="wrap">
+          <div class="head">
+            <h2>Tú decides cómo avanzar. Kuota te acompaña.</h2>
+            <p>
+              Cada empresa trabaja de una forma diferente. Puedes gestionar tu
+              solicitud de manera digital o contar con un asesor durante el
+              proceso.
+            </p>
+          </div>
+          <div class="two">
+            <div class="path hi">
+              <div class="ico">
+                <svg class="ic"><use href="#i-laptop" /></svg>
+              </div>
+              <h3>Hazlo a tu ritmo</h3>
+              <p>
+                Inicia tu solicitud, completa la información y consulta tus
+                avances desde tu espacio digital.
+              </p>
+              <ul>
+                <li>
+                  <svg class="ic"><use href="#i-check" /></svg>Guarda y retoma
+                  cuando quieras
+                </li>
+                <li>
+                  <svg class="ic"><use href="#i-check" /></svg>Invita a tu
+                  contador con su propio acceso
+                </li>
+              </ul>
+            </div>
+            <div class="path">
+              <div class="ico">
+                <svg class="ic"><use href="#i-head" /></svg>
+              </div>
+              <h3>Avanza con acompañamiento</h3>
+              <p>
+                Pide orientación cuando tengas dudas y continúa con tu solicitud
+                sin repetir la información.
+              </p>
+              <ul>
+                <li>
+                  <svg class="ic"><use href="#i-check" /></svg>Un asesor
+                  resuelve tus inquietudes
+                </li>
+                <li>
+                  <svg class="ic"><use href="#i-check" /></svg>Tu información se
+                  conserva en el proceso
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="center">
+            <a class="btn btn-y" href="#solicitar">Comenzar mi solicitud</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="preguntas">
+        <div class="wrap faq">
+          <div class="head">
+            <h2>Preguntas frecuentes</h2>
+            <p>Resuelve tus dudas antes de iniciar el proceso.</p>
+          </div>
+          <details>
+            <summary>¿Quién puede solicitar financiación empresarial?</summary>
+            <p>
+              Empresas que cumplan los criterios de elegibilidad establecidos
+              para el producto. Estos criterios deben consultarse antes de
+              iniciar la solicitud.
+            </p>
+          </details>
+          <details>
+            <summary>¿Qué documentos necesito?</summary>
+            <p>
+              Generalmente se solicita información legal, tributaria y
+              financiera de la empresa. Los documentos específicos dependen de
+              las características de cada solicitud.
+            </p>
+          </details>
+          <details>
+            <summary>¿Puedo solicitar ayuda durante el proceso?</summary>
+            <p>
+              Sí. La experiencia contempla el acompañamiento de un asesor para
+              resolver inquietudes y orientar el avance de tu solicitud.
+            </p>
+          </details>
+          <details>
+            <summary>¿Cuánto tiempo tarda la aprobación?</summary>
+            <p>
+              Depende de la información entregada, las validaciones necesarias y
+              el proceso de evaluación. Los tiempos estimados se informarán
+              según las condiciones reales del producto.
+            </p>
+          </details>
+          <details>
+            <summary>
+              ¿Iniciar la solicitud significa que mi crédito está aprobado?
+            </summary>
+            <p>
+              No. Iniciar o completar una solicitud no garantiza la aprobación.
+              Toda solicitud está sujeta a evaluación y a las condiciones
+              aplicables.
+            </p>
+          </details>
+          <details>
+            <summary>¿Puedo invitar a mi contador?</summary>
+            <p>
+              Sí. Puedes incorporar colaboradores para apoyar la entrega de
+              información y documentos, con permisos diferenciados.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <div class="close" id="solicitar">
+        <div class="wrap">
+          <div class="cbox">
+            <h2>El siguiente paso para tu empresa comienza aquí.</h2>
+            <p>
+              Organiza tu solicitud, conoce cada etapa y avanza con el
+              acompañamiento que necesitas.
+            </p>
+            <a class="btn btn-y" href="#top">Solicitar financiación</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span
+          ><b style="color: var(--ink)">Kuota Business</b> · Una experiencia
+          conectada para tu empresa.</span
+        >
+        <nav>
+          <a href="#top">Términos y condiciones</a
+          ><a href="#top">Política de privacidad</a
+          ><a href="#top">Tratamiento de datos</a>
+        </nav>
+        <p class="fine">
+          Toda solicitud está sujeta a evaluación y a las condiciones del
+          producto. Iniciar el proceso no garantiza la aprobación del crédito.
+        </p>
+      </div>
+    </footer>
+
+    <!-- ==================== APP (PROTOTIPO) ==================== -->
+    <div id="app">
+      <div class="ab">
+        <div class="wrap">
+          <a class="logo" href="#top" aria-label="Volver al inicio"
+            ><svg width="34" height="34"><use href="#i-logo" /></svg
+            ><span class="lg">kuota<small>BUSINESS</small></span></a
+          >
+          <div class="roles" role="group" aria-label="Ver la experiencia como">
+            <button data-r="andres" aria-pressed="true">
+              Andrés<i>Representante</i>
+            </button>
+            <button data-r="laura" aria-pressed="false">
+              Laura<i>Contadora</i>
+            </button>
+            <button data-r="daniel" aria-pressed="false">
+              Daniel<i>Asesor</i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="shell">
+        <aside class="side">
+          <nav id="sn" aria-label="Secciones">
+            <a href="#elegibilidad" data-s="elegibilidad" data-v="a"
+              >Elegibilidad</a
+            >
+            <a href="#empresa" data-s="empresa" data-v="a"
+              >Datos de la empresa</a
+            >
+            <a href="#financiacion" data-s="financiacion" data-v="a"
+              >Necesidad de financiación</a
+            >
+            <a href="#participantes" data-s="participantes" data-v="a d"
+              >Participantes</a
+            >
+            <a href="#asesor" data-s="asesor" data-v="d">Mis solicitudes</a>
+            <a href="#documentos" data-s="documentos" data-v="a l d"
+              >Documentos</a
+            >
+            <a href="#seguimiento" data-s="seguimiento" data-v="a d"
+              >Seguimiento</a
+            >
+            <a href="#resultado" data-s="resultado" data-v="a d">Resultado</a>
+            <a href="#ayuda" data-s="ayuda" data-v="a l d">Acompañamiento</a>
+          </nav>
+          <div class="rec">
+            <b>Recorridos de demostración</b
+            ><a href="#empresa" data-role="andres"
+              >1 · Autogestión con acompañamiento</a
+            ><a href="#asesor" data-role="daniel">2 · Solicitud asistida</a>
+          </div>
+        </aside>
+        <main class="mn">
+          <!-- 1. Elegibilidad -->
+          <section class="scr" id="s-elegibilidad">
+            <h1>Antes de empezar, revisemos si encajas</h1>
+            <p class="sub">
+              Cuatro preguntas rápidas. Todavía no pedimos documentos y puedes
+              cambiar tus respuestas.
+            </p>
+            <div class="pn g2">
+              <div class="f">
+                <label for="q1">¿Cuánto tiempo lleva operando tu empresa?</label
+                ><select id="q1" class="q">
+                  <option value="">Selecciona</option>
+                  <option>Menos de 1 año</option>
+                  <option>De 1 a 3 años</option>
+                  <option>Más de 3 años</option></select
+                ><small>Nos ayuda a orientar tu solicitud.</small>
+              </div>
+              <div class="f">
+                <label for="q2">¿Qué tipo de sociedad es?</label
+                ><select id="q2" class="q">
+                  <option value="">Selecciona</option>
+                  <option>S.A.S.</option>
+                  <option>Ltda.</option>
+                  <option>S.A.</option>
+                  <option>Otra</option>
+                </select>
+              </div>
+              <div class="f">
+                <label for="q3">Ventas anuales aproximadas</label
+                ><select id="q3" class="q">
+                  <option value="">Selecciona</option>
+                  <option>Menos de $500 millones</option>
+                  <option>$500 a $2.000 millones</option>
+                  <option>Más de $2.000 millones</option>
+                </select>
+              </div>
+              <div class="f">
+                <label for="q4">¿Eres el representante legal?</label
+                ><select id="q4" class="q">
+                  <option value="">Selecciona</option>
+                  <option>Sí</option>
+                  <option>No, soy delegado</option></select
+                ><small
+                  >Si no lo eres, podrás invitar a quien corresponda.</small
+                >
+              </div>
+            </div>
+            <div class="note2" id="elr" hidden>
+              <svg class="ic"><use href="#i-check" /></svg>
+              <p>
+                <b>Gracias, ya tenemos lo básico.</b> Puedes iniciar tu
+                solicitud. La decisión final depende de la evaluación de Kuota y
+                de las condiciones del producto.
+              </p>
+            </div>
+            <div class="acts">
+              <a class="btn btn-g" href="#top">Volver</a
+              ><a class="btn btn-y" href="#empresa">Continuar</a>
+            </div>
+          </section>
+
+          <!-- 2. Datos de la empresa -->
+          <section class="scr" id="s-empresa">
+            <h1>Cuéntanos sobre tu empresa</h1>
+            <p class="sub">
+              Tu avance se guarda solo. Puedes salir y retomar cuando quieras.
+            </p>
+            <div class="pn">
+              <h3>Datos de la empresa</h3>
+              <div class="g2">
+                <div class="f">
+                  <label for="e1">Razón social</label
+                  ><input
+                    id="e1"
+                    placeholder="Distribuciones del Norte S.A.S."
+                  />
+                </div>
+                <div class="f">
+                  <label for="e2">NIT</label
+                  ><input
+                    id="e2"
+                    placeholder="900.123.456-7"
+                    inputmode="numeric"
+                  /><small>Lo usamos para identificar tu empresa.</small>
+                </div>
+                <div class="f">
+                  <label for="e3">Actividad económica</label
+                  ><input id="e3" placeholder="Comercio al por mayor" />
+                </div>
+                <div class="f">
+                  <label for="e4">Ciudad</label
+                  ><input id="e4" placeholder="Medellín" />
+                </div>
+              </div>
+            </div>
+            <div class="pn">
+              <h3>Representante legal</h3>
+              <div class="g2">
+                <div class="f">
+                  <label for="r1">Nombre completo</label
+                  ><input id="r1" placeholder="Andrés Gómez" />
+                </div>
+                <div class="f">
+                  <label for="r2">Número de documento</label
+                  ><input
+                    id="r2"
+                    inputmode="numeric"
+                    placeholder="1.020.304.050"
+                  />
+                </div>
+                <div class="f">
+                  <label for="r3">Correo electrónico</label
+                  ><input
+                    id="r3"
+                    type="email"
+                    placeholder="andres@empresa.co"
+                  />
+                </div>
+                <div class="f">
+                  <label for="r4">Celular</label
+                  ><input id="r4" type="tel" placeholder="300 000 0000" />
+                </div>
+              </div>
+            </div>
+            <p class="hint">
+              <svg
+                class="ic"
+                style="width: 14px; height: 14px; vertical-align: -2px"
+              >
+                <use href="#i-shield" />
+              </svg>
+              Guardado automáticamente. Tu información está protegida.
+            </p>
+            <div class="acts">
+              <a class="btn btn-g" href="#elegibilidad">Atrás</a
+              ><a class="btn btn-y" href="#financiacion">Continuar</a>
+            </div>
+          </section>
+
+          <!-- 3. Necesidad de financiación -->
+          <section class="scr" id="s-financiacion">
+            <h1>¿Qué necesitas financiar?</h1>
+            <p class="sub">
+              Con esto entendemos tu necesidad antes de pedirte los documentos.
+            </p>
+            <div class="pn">
+              <div class="f">
+                <label for="m">Monto que necesitas</label
+                ><input id="m" value="$80.000.000" inputmode="numeric" /><small
+                  >Pesos colombianos. Puedes ajustarlo después.</small
+                >
+              </div>
+            </div>
+            <div class="pn">
+              <h3>¿Para qué lo usarás?</h3>
+              <div class="ch" role="group">
+                <button aria-pressed="true">Inventario</button
+                ><button aria-pressed="false">Capital de trabajo</button
+                ><button aria-pressed="false">Maquinaria</button
+                ><button aria-pressed="false">Expansión</button>
+              </div>
+            </div>
+            <div class="pn">
+              <div class="f">
+                <label for="pz">Plazo deseado</label
+                ><select id="pz">
+                  <option>12 meses</option>
+                  <option>24 meses</option>
+                  <option selected>36 meses</option>
+                  <option>48 meses</option></select
+                ><small
+                  >Las condiciones finales se informan en la oferta, si tu
+                  solicitud es aprobada.</small
+                >
+              </div>
+            </div>
+            <div class="acts">
+              <a class="btn btn-g" href="#empresa">Atrás</a
+              ><a class="btn btn-y" href="#participantes">Continuar</a>
+            </div>
+          </section>
+
+          <!-- 4. Participantes -->
+          <section class="scr" id="s-participantes">
+            <h1>Invita a quienes deben aportar</h1>
+            <p class="sub">
+              Cada persona recibe solo sus tareas. No tienes que ser el
+              intermediario de cada documento.
+            </p>
+            <div class="pn" id="pl">
+              <div class="pr">
+                <span class="av" style="background: #2ec5b6">AG</span>
+                <div>
+                  Andrés Gómez<small
+                    >Representante legal · Administra la solicitud</small
+                  >
+                </div>
+                <span class="st ok">Activo</span>
+              </div>
+              <div class="pr">
+                <span class="av" style="background: #ffb206">LR</span>
+                <div>
+                  Laura Rojas<small
+                    >Contadora · Estados financieros y renta</small
+                  >
+                </div>
+                <span class="st wait">Invitación enviada</span
+                ><button
+                  class="btn btn-g"
+                  style="padding: 8px 16px; font-size: 0.82rem"
+                  data-t="Invitación reenviada a Laura"
+                >
+                  Reenviar
+                </button>
+              </div>
+            </div>
+            <div class="pn">
+              <h3>Invitar a otra persona</h3>
+              <div class="g2">
+                <div class="f">
+                  <label for="iv">Correo electrónico</label
+                  ><input
+                    id="iv"
+                    type="email"
+                    placeholder="contador@firma.co"
+                  />
+                </div>
+                <div class="f">
+                  <label for="ir">Rol</label
+                  ><select id="ir">
+                    <option>Contador</option>
+                    <option>Socio o accionista</option>
+                    <option>Delegado</option>
+                  </select>
+                </div>
+              </div>
+              <p class="hint">
+                Solo verá la información y los documentos que le corresponden.
+              </p>
+              <div class="acts" style="justify-content: flex-start">
+                <button class="btn btn-n" id="inv">Enviar invitación</button>
+              </div>
+            </div>
+            <div class="acts">
+              <a class="btn btn-g" href="#financiacion">Atrás</a
+              ><a class="btn btn-y" href="#documentos">Ir a documentos</a>
+            </div>
+          </section>
+
+          <!-- Asesor: mis solicitudes -->
+          <section class="scr" id="s-asesor">
+            <h1>Mis solicitudes</h1>
+            <p class="sub">
+              Identifica dónde intervenir. Retomas el expediente sin pedirle de
+              nuevo nada al cliente. <b>Datos de ejemplo.</b>
+            </p>
+            <div class="kp">
+              <div class="pn"><b>12</b><span>Solicitudes activas</span></div>
+              <div class="pn"><b>3</b><span>Con bloqueo</span></div>
+              <div class="pn"><b>2</b><span>Piden ayuda</span></div>
+            </div>
+            <div class="dr">
+              <div>
+                Distribuciones del Norte · $80 M<small
+                  >Bloqueo: estados financieros, a cargo de Laura hace 3
+                  días</small
+                >
+              </div>
+              <span class="st wait">Pendiente de información</span
+              ><a class="btn btn-y" href="#seguimiento">Retomar expediente</a>
+            </div>
+            <div class="dr">
+              <div>
+                Textiles Andina · $120 M<small
+                  >Documento rechazado: renta incompleta</small
+                >
+              </div>
+              <span class="st bad">Requiere ajustes</span
+              ><button
+                class="btn btn-g"
+                data-t="Recordatorio enviado al responsable"
+              >
+                Recordar
+              </button>
+            </div>
+            <div class="dr">
+              <div>
+                Ferretería El Roble · $45 M<small
+                  >Kuota está evaluando la información</small
+                >
+              </div>
+              <span class="st info">En revisión</span
+              ><button class="btn btn-g" data-t="Seguimiento abierto">
+                Ver
+              </button>
+            </div>
+            <div class="dr">
+              <div>
+                Agro Valle · $60 M<small>Sin actividad hace 5 días</small>
+              </div>
+              <span class="st">Borrador</span
+              ><button class="btn btn-g" data-t="Mensaje de apoyo enviado">
+                Contactar
+              </button>
+            </div>
+          </section>
+
+          <!-- 5. Documentos -->
+          <section class="scr" id="s-documentos">
+            <h1>Centro documental</h1>
+            <p class="sub">
+              Qué se necesita, quién lo entrega y si ya fue validado.
+            </p>
+            <div class="note2" data-v="l">
+              <svg class="ic"><use href="#i-info" /></svg>
+              <p>
+                <b>Hola, Laura.</b> Andrés Gómez, de Distribuciones del Norte,
+                te invitó a entregar la documentación financiera. Aquí solo ves
+                tus tareas.
+              </p>
+            </div>
+            <div class="dr" data-v="a d">
+              <div>RUT<small>Andrés · PDF, máx. 10 MB</small></div>
+              <span class="st ok">Validado</span>
+            </div>
+            <div class="dr" data-v="a d">
+              <div>
+                Certificado de existencia y representación legal<small
+                  >Andrés · Cámara de Comercio</small
+                >
+              </div>
+              <span class="st info">En validación</span>
+            </div>
+            <div class="dr" data-v="a l d">
+              <div>
+                Estados financieros<small
+                  >Laura · Balance, resultados y notas del último cierre · PDF o
+                  Excel</small
+                >
+              </div>
+              <span class="st wait">Pendiente</span
+              ><button class="btn btn-n" data-up>Cargar</button>
+            </div>
+            <div class="dr" data-v="a l d">
+              <div>
+                Declaración de renta<small>Laura · último período</small
+                ><small class="why"
+                  >Falta la página 3. Súbela completa y la validamos de
+                  nuevo.</small
+                >
+              </div>
+              <span class="st bad">Requiere ajuste</span
+              ><button class="btn btn-y" data-up>Reemplazar</button>
+            </div>
+            <div class="dr" data-v="a d">
+              <div>Composición accionaria<small>Socios · si aplica</small></div>
+              <span class="st wait">Pendiente</span>
+            </div>
+            <div class="acts">
+              <a class="btn btn-g" href="#participantes" data-v="a d">Atrás</a
+              ><a class="btn btn-y" href="#seguimiento" data-v="a d"
+                >Ver seguimiento</a
+              ><a class="btn btn-g" href="#ayuda" data-v="l"
+                >¿Dudas? Escribe al asesor</a
+              >
+            </div>
+          </section>
+
+          <!-- 6. Seguimiento -->
+          <section class="scr" id="s-seguimiento">
+            <div class="note2" data-v="d">
+              <svg class="ic"><use href="#i-info" /></svg>
+              <p>
+                <b>Estás acompañando a Distribuciones del Norte.</b> Ves el
+                mismo expediente que Andrés, según tus permisos. No empiezas de
+                cero.
+              </p>
+            </div>
+            <h1>Seguimiento de la solicitud</h1>
+            <p class="sub">Dónde está, qué falta y quién debe hacerlo.</p>
+            <div class="pn">
+              <div class="mock-h">
+                <div>
+                  <b>Distribuciones del Norte S.A.S.</b
+                  ><small>$80.000.000 · Ejemplo ficticio</small>
+                </div>
+                <span class="pill">Pendiente de información</span>
+              </div>
+              <div class="bar"><i style="width: 65%"></i></div>
+              <div class="bar-l">
+                <span>65 % de las tareas completadas · ejemplo</span
+                ><span>Paso 4 de 6</span>
+              </div>
+              <div class="sts">
+                <span>Borrador</span
+                ><span class="on">Pendiente de información</span
+                ><span>En revisión</span><span>Requiere ajustes</span
+                ><span>Aprobada</span><span>No aprobada</span>
+              </div>
+            </div>
+            <div class="g2">
+              <div class="pn">
+                <h3>Lo que sigue</h3>
+                <div class="dr">
+                  <div>Estados financieros<small>Laura, contadora</small></div>
+                  <button
+                    class="btn btn-g"
+                    data-t="Recordatorio enviado a Laura"
+                  >
+                    Recordar
+                  </button>
+                </div>
+                <div class="dr">
+                  <div>Declaración de renta<small>Falta una página</small></div>
+                  <a class="btn btn-g" href="#documentos">Ver motivo</a>
+                </div>
+              </div>
+              <div class="pn">
+                <h3>Historial</h3>
+                <ul class="tl">
+                  <li>Invitaste a Laura<small>Hoy, 9:10</small></li>
+                  <li>RUT validado<small>Ayer</small></li>
+                  <li>Registraste tu empresa<small>Hace 2 días</small></li>
+                </ul>
+              </div>
+            </div>
+            <div class="acts">
+              <a class="btn btn-g" href="#documentos">Ver documentos</a
+              ><a class="btn btn-y" href="#ayuda" data-v="a">Pedir ayuda</a
+              ><a class="btn btn-n" href="#resultado"
+                >Ver cómo se comunica el resultado</a
+              >
+            </div>
+          </section>
+
+          <!-- 7. Acompañamiento -->
+          <section class="scr" id="s-ayuda">
+            <h1>Acompañamiento</h1>
+            <p class="sub">
+              Habla con un asesor sin perder lo que ya avanzaste.
+            </p>
+            <div class="note2">
+              <svg class="ic"><use href="#i-check" /></svg>
+              <p>
+                <b>Daniel ya ve tu expediente:</b> empresa registrada, 2
+                documentos validados y 1 por corregir. No tendrás que repetir
+                nada.
+              </p>
+            </div>
+            <div class="pn">
+              <div class="chat" id="ch">
+                <div class="bb">
+                  Hola, soy Daniel, tu asesor. Veo que estás en la parte de
+                  información financiera. ¿En qué te ayudo?
+                </div>
+              </div>
+              <div class="ch" style="margin-bottom: 14px">
+                <button data-q="Tengo dudas sobre los estados financieros">
+                  Dudas con estados financieros</button
+                ><button data-q="Prefiero una llamada">
+                  Quiero una llamada
+                </button>
+              </div>
+              <form class="cf" id="cf">
+                <input
+                  id="ci"
+                  placeholder="Escribe tu mensaje"
+                  aria-label="Mensaje"
+                /><button class="btn btn-y" style="padding: 12px 22px">
+                  Enviar
+                </button>
+              </form>
+            </div>
+            <div class="acts">
+              <a class="btn btn-g" href="#seguimiento" data-v="a d"
+                >Volver al seguimiento</a
+              ><a class="btn btn-g" href="#documentos" data-v="l"
+                >Volver a mis tareas</a
+              >
+            </div>
+          </section>
+
+          <!-- 8. Resultado -->
+          <section class="scr" id="s-resultado">
+            <h1>Resultado de la solicitud</h1>
+            <p class="sub">
+              Cada decisión se explica con claridad y deja un siguiente paso.
+              Elige un escenario para verlo.
+            </p>
+            <div class="seg" role="group">
+              <button data-o="a" aria-pressed="true">Aprobada</button
+              ><button data-o="i" aria-pressed="false">
+                Información adicional</button
+              ><button data-o="n" aria-pressed="false">No aprobada</button>
+            </div>
+            <div class="pn op on" id="o-a">
+              <span class="st ok">Aprobada</span>
+              <p class="big" style="margin-top: 12px">$80.000.000</p>
+              <p class="sub" style="margin: 4px 0 16px">
+                Plazo 36 meses · Ejemplo ilustrativo. La tasa y la cuota se
+                informan en la oferta formal.
+              </p>
+              <h3>Siguientes pasos</h3>
+              <div class="dr">
+                <div>
+                  Revisa y acepta la oferta<small
+                    >Podrás consultar todas las condiciones antes de
+                    decidir</small
+                  >
+                </div>
+                <a class="btn btn-y" href="#oferta">Ver oferta</a>
+              </div>
+            </div>
+            <div class="pn op" id="o-i">
+              <span class="st wait">Requiere información</span>
+              <h3 style="margin-top: 12px">
+                Necesitamos dos cosas para continuar
+              </h3>
+              <div class="dr">
+                <div>
+                  Extractos bancarios de los últimos 3 meses<small
+                    >Responde sin iniciar otra solicitud</small
+                  >
+                </div>
+                <button class="btn btn-n" data-t="Respuesta enviada a Kuota">
+                  Responder
+                </button>
+              </div>
+              <div class="dr">
+                <div>
+                  Certificación bancaria<small
+                    >Fecha límite sugerida: 5 días hábiles</small
+                  >
+                </div>
+                <button class="btn btn-n" data-up>Cargar</button>
+              </div>
+            </div>
+            <div class="pn op" id="o-n">
+              <span class="st bad">No aprobada</span>
+              <h3 style="margin-top: 12px">
+                Por ahora no podemos ofrecerte este crédito
+              </h3>
+              <p class="sub">
+                Te explicamos el motivo general y qué puedes hacer: revisar tu
+                información, hablar con un asesor o volver a solicitar más
+                adelante. Esta decisión no limita futuras solicitudes.
+              </p>
+              <a class="btn btn-y" href="#ayuda">Hablar con un asesor</a>
+            </div>
+            <div class="acts">
+              <a class="btn btn-g" href="#seguimiento">Volver al seguimiento</a>
+            </div>
+          </section>
+
+          <!-- 9. Oferta -->
+          <section class="scr" id="s-oferta">
+            <a href="#resultado" class="hint" style="text-decoration: none"
+              >← Volver al resultado</a
+            >
+            <h1 style="margin-top: 8px">Tu oferta de crédito</h1>
+            <p class="sub">
+              Revisa todas las condiciones antes de decidir. Ajusta el plazo y
+              mira cómo cambia tu cuota.
+            </p>
+            <div class="of">
+              <div class="pn">
+                <div class="mock-h">
+                  <div>
+                    <b>Distribuciones del Norte S.A.S.</b
+                    ><small
+                      >Oferta KB-2026-0148 · Vigente hasta <span id="ofv"></span
+                    ></small>
+                  </div>
+                  <span class="st ok">Aprobada</span>
+                </div>
+                <p class="hint" style="margin: 0">Monto aprobado</p>
+                <p class="big">$80.000.000</p>
+                <h3 style="margin-top: 18px">Elige tu plazo</h3>
+                <div class="ch" role="group" id="opz">
+                  <button data-pl="12" aria-pressed="false">12 meses</button
+                  ><button data-pl="24" aria-pressed="false">24 meses</button
+                  ><button data-pl="36" aria-pressed="true">36 meses</button
+                  ><button data-pl="48" aria-pressed="false">48 meses</button>
+                </div>
+                <div class="of-g">
+                  <div>
+                    <small>Cuota mensual estimada</small><b id="ofc"></b>
+                  </div>
+                  <div>
+                    <small>Tasa efectiva anual</small><b>24,5 % E.A.</b>
+                  </div>
+                  <div><small>Total de intereses</small><b id="ofi"></b></div>
+                  <div><small>Total a pagar</small><b id="ofp"></b></div>
+                </div>
+                <h3>Condiciones</h3>
+                <ul class="ofl">
+                  <li>
+                    Comisión de estudio de 1,5 %: $1.200.000, descontada del
+                    desembolso.
+                  </li>
+                  <li>
+                    Desembolso neto estimado: $78.800.000 en tu cuenta
+                    empresarial.
+                  </li>
+                  <li>
+                    Pago mensual por débito automático, con prepagos sin
+                    penalidad.
+                  </li>
+                </ul>
+                <p class="hint" style="margin-top: 14px">
+                  Oferta ficticia con fines de demostración. No constituye una
+                  oferta real de crédito.
+                </p>
+                <div class="ofb" id="ofa">
+                  <button class="btn btn-y" data-of="ask">Aceptar oferta</button
+                  ><a class="btn btn-g" href="#ayuda">Tengo dudas</a
+                  ><button class="btn btn-g" data-of="pdf">
+                    Guardar resumen
+                  </button>
+                </div>
+                <div
+                  class="note2"
+                  id="ofq"
+                  hidden
+                  style="flex-direction: column; margin: 16px 0 0"
+                >
+                  <label
+                    style="display: flex; gap: 10px; align-items: flex-start"
+                    ><input type="checkbox" id="ofk" style="margin-top: 4px" />
+                    Declaro que revisé las condiciones de esta oferta y autorizo
+                    continuar con la firma digital.</label
+                  >
+                  <div>
+                    <button class="btn btn-y" id="ofy" data-of="ok" disabled>
+                      Confirmar y firmar
+                    </button>
+                  </div>
+                </div>
+                <div class="note2" id="ofs" hidden style="margin: 16px 0 0">
+                  <svg class="ic"><use href="#i-check" /></svg>
+                  <p>
+                    <b>¡Oferta aceptada!</b> Te enviamos el contrato y el pagaré
+                    para firma digital. Referencia KB-2026-0148.
+                  </p>
+                </div>
+              </div>
+              <div class="pn">
+                <h3>Qué sigue</h3>
+                <ul class="tl">
+                  <li>Aceptas la oferta<small>Con tu confirmación</small></li>
+                  <li>
+                    Firmas contrato y pagaré<small>De forma digital</small>
+                  </li>
+                  <li>
+                    Recibes el desembolso<small>En tu cuenta empresarial</small>
+                  </li>
+                  <li>
+                    Comienzas tus pagos<small
+                      >Con tu cronograma en esta plataforma</small
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+      <div id="toast" role="alertdialog" aria-modal="true" aria-labelledby="tm">
+        <div class="tb">
+          <div class="ti">
+            <svg class="ic"><use href="#i-check" /></svg>
+          </div>
+          <p id="tm"></p>
+          <button class="btn btn-y" id="tx">Entendido</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lógica -->
+    <script src="script.js"></script>
+  </body>
+</html>

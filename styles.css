@@ -926,44 +926,12 @@ body[data-role="daniel"] [data-v]:not([data-v~="d"]) {
   top: 96px;
   align-self: start;
 }
-#sn {
-  display: grid;
-  gap: 4px;
-  counter-reset: n;
-}
-#sn a {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 11px 14px;
-  border-radius: 12px;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.92rem;
-  color: var(--muted);
-}
-#sn a::before {
-  counter-increment: n;
-  content: counter(n);
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 0.76rem;
-  background: var(--line);
-  color: var(--ink);
-  flex: none;
-}
-#sn a.cur {
-  background: var(--surface);
-  color: var(--ink);
-  box-shadow: var(--sh1);
-}
-#sn a.cur::before {
-  background: var(--tq);
-  color: #13203e;
-}
+#sn{display:grid;gap:4px}
+#sn a{display:flex;align-items:center;gap:12px;padding:9px 14px 9px 10px;border-radius:12px;text-decoration:none;font-weight:600;font-size:.92rem;color:var(--muted);transition:background .2s,color .2s}
+#sn a:hover{color:var(--ink)}
+#sn .ni{width:34px;height:34px;padding:7px;border-radius:10px;background:var(--line);color:var(--ink);flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:background .2s}
+#sn a.cur{background:var(--surface);color:var(--ink);box-shadow:var(--sh1)}
+#sn a.cur .ni{background:var(--tq);color:#13203E}
 .rec {
   margin-top: 24px;
   padding: 16px;

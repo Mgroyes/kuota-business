@@ -1457,7 +1457,7 @@ body[data-role="daniel"] [data-v]:not([data-v~="d"]) {
   .acts {
     position: sticky;
     bottom: 0;
-    b
+    
     padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px));
     border-top: 1px solid var(--line);
   }

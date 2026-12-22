@@ -37,12 +37,14 @@
       "ayuda",
       "resultado",
       "oferta",
+      "acceso",
+      "notificaciones",
     ],
     OK = {
       andres: R.filter(function (x) {
         return x != "asesor";
       }),
-      laura: ["documentos", "ayuda"],
+      laura: ["documentos", "ayuda", "acceso", "notificaciones"],
       daniel: [
         "asesor",
         "seguimiento",
@@ -51,6 +53,8 @@
         "ayuda",
         "resultado",
         "oferta",
+        "acceso",
+        "notificaciones",
       ],
     },
     HOME = {
@@ -74,6 +78,7 @@
     clearTimeout(tt);
     tt = setTimeout(hide, 6000);
   }
+  window.kToast = toast;
   document.getElementById("tx").addEventListener("click", hide);
   T.addEventListener("click", function (e) {
     if (e.target == T) hide();
@@ -257,4 +262,272 @@
       toast("Oferta aceptada. Te enviamos el contrato para firma digital.");
     } else if (b.dataset.of == "pdf") window.print();
   });
+})();
+
+
+/* ---------- 3. Accesos, notificaciones y casos del asesor ---------- */
+(function () {
+  var DEMO = "123456",
+    tries = {},
+    cs = { a: "ret", l: "ok", d: "ok" };
+  function g(i) {
+    return document.getElementById(i);
+  }
+  function $(s) {
+    return Array.prototype.slice.call(document.querySelectorAll(s));
+  }
+  function note(m) {
+    if (window.kToast) window.kToast(m);
+  }
+  function show(p, n) {
+    [1, 2, 3, 4].forEach(function (i) {
+      var e = g(p + "-s" + i);
+      if (e) e.hidden = i != n;
+    });
+  }
+  function err(id, m) {
+    var e = g(id);
+    if (!e) return;
+    e.textContent = m || "";
+    e.hidden = !m;
+  }
+  function mail(p) {
+    if (p == "m") return g("r3").value.trim();
+    if (p == "a") return g("a-mail").value.trim();
+    return "laura@firma.co";
+  }
+  function okMail(v) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  }
+  function verified(p) {
+    if (p == "m")
+      g("vht").textContent =
+        "Guardado automáticamente. Tu información está protegida.";
+    if (p == "a") {
+      var r = cs.a == "ret";
+      g("a-ret").hidden = !r;
+      g("a-new").hidden = r;
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-ac]");
+    if (b) {
+      var a = b.dataset.ac.split("-"),
+        p = a[0],
+        k = a[1];
+      if (k == "send") {
+        var v = mail(p);
+        if (p != "l" && !okMail(v)) {
+          err(
+            p + "-e1",
+            p == "m"
+              ? "Escribe tu correo en el campo «Correo electrónico» del representante legal."
+              : "Escribe un correo válido para enviarte el código.",
+          );
+          var f = p == "m" ? g("r3") : g("a-mail");
+          if (f) f.focus();
+          return;
+        }
+        err(p + "-e1", "");
+        g(p + "-to").textContent = v;
+        tries[p] = 0;
+        err(p + "-err", "");
+        g(p + "-code").value = "";
+        show(p, 2);
+        g(p + "-code").focus();
+        note("Enviamos un código a " + v + ".");
+      } else if (k == "res") {
+        tries[p] = 0;
+        err(p + "-err", "");
+        note("Enviamos un código nuevo a " + mail(p) + ".");
+      } else if (k == "back") {
+        err(p + "-e1", "");
+        show(p, 1);
+      } else if (k == "ver") {
+        var c = g(p + "-code").value.trim();
+        if ((tries[p] || 0) >= 3) {
+          err(p + "-err", "Superaste los intentos. Pide un código nuevo.");
+        } else if (!/^\d{6}$/.test(c)) {
+          err(p + "-err", "Escribe los 6 dígitos del código.");
+        } else if (c != DEMO) {
+          tries[p] = (tries[p] || 0) + 1;
+          err(
+            p + "-err",
+            tries[p] >= 3
+              ? "Superaste los intentos. Pide un código nuevo."
+              : "Código incorrecto. Te quedan " + (3 - tries[p]) + " intentos.",
+          );
+        } else {
+          err(p + "-err", "");
+          show(p, 3);
+          verified(p);
+        }
+      } else if (k == "req") {
+        note("Le avisamos a Andrés para que te envíe una invitación nueva.");
+      } else if (k == "sso") {
+        show("d", 2);
+        setTimeout(function () {
+          show("d", cs.d == "off" ? 4 : 3);
+        }, 900);
+      } else if (k == "back" || (p == "d" && k == "back")) {
+        show("d", 1);
+      }
+      return;
+    }
+
+    var s = e.target.closest("[data-cs]");
+    if (s) {
+      var q = s.dataset.cs.split(":");
+      cs[q[0]] = q[1];
+      Array.prototype.forEach.call(s.parentNode.children, function (x) {
+        x.setAttribute("aria-pressed", String(x == s));
+      });
+      if (q[0] == "l") {
+        g("l-main").hidden = q[1] == "exp";
+        g("l-exp").hidden = q[1] != "exp";
+        show("l", 1);
+      } else {
+        show(q[0], 1);
+      }
+      return;
+    }
+
+    var n = e.target.closest("[data-nt]");
+    if (n) {
+      if (n.dataset.nt == "read") {
+        var L = { andres: "a", laura: "l", daniel: "d" }[
+          document.body.getAttribute("data-role")
+        ];
+        $('.bdg[data-v="' + L + '"]').forEach(function (x) {
+          x.remove();
+        });
+        $('[data-v="' + L + '"] .nw').forEach(function (x) {
+          x.classList.remove("nw");
+        });
+        note("Marcaste tus notificaciones como leídas.");
+      } else {
+        var m = g(n.dataset.nt);
+        if (m) m.hidden = !m.hidden;
+      }
+    }
+  });
+
+  /* Casos abiertos del asesor (Acompañamiento) */
+  var CASES = {
+    1: {
+      n: "Distribuciones del Norte",
+      w: true,
+      ctx: "Bloqueo: estados financieros a cargo de Laura hace 3 días. Documentos: 2 validados y 1 por corregir.",
+      m: [["c", "Tengo dudas sobre los estados financieros. ¿Qué formato necesita Laura?"]],
+    },
+    2: {
+      n: "Textiles Andina",
+      w: true,
+      ctx: "Documento rechazado: la declaración de renta está incompleta (falta una página).",
+      m: [["c", "Prefiero una llamada para corregir la renta."]],
+    },
+    3: {
+      n: "Agro Valle",
+      w: false,
+      ctx: "Borrador sin actividad hace 5 días. Aún no hay mensajes: escribe para retomar el contacto.",
+      m: [],
+    },
+  };
+  var cur = 1,
+    open = 3,
+    done = 1;
+  function counts() {
+    var w = 0;
+    [1, 2, 3].forEach(function (i) {
+      if (!CASES[i].r && CASES[i].w) w++;
+    });
+    g("dk1").textContent = open;
+    g("dk2").textContent = w;
+    g("dk3").textContent = done;
+  }
+  function render() {
+    var C = CASES[cur],
+      ch = g("dch");
+    g("dct").textContent = "Conversación · " + C.n;
+    g("dcx").textContent = C.ctx;
+    ch.textContent = "";
+    C.m.forEach(function (x) {
+      var d = document.createElement("div");
+      d.className = "bb" + (x[0] == "d" ? " me" : "");
+      d.textContent = x[1];
+      ch.appendChild(d);
+    });
+    [1, 2, 3].forEach(function (i) {
+      var r = g("dr" + i);
+      r.classList.toggle("sel", i == cur);
+      var bt = r.querySelector("button");
+      bt.className = "btn " + (i == cur ? "btn-y" : "btn-g");
+    });
+    ch.scrollTop = 1e5;
+  }
+  function pick(i) {
+    cur = i;
+    render();
+  }
+  function reply(t) {
+    var C = CASES[cur];
+    C.m.push(["d", t]);
+    if (C.w) {
+      C.w = false;
+      var s = g("ds" + cur);
+      s.className = "st info";
+      s.textContent = "Esperando al cliente";
+    }
+    counts();
+    render();
+    var me = cur;
+    setTimeout(function () {
+      if (CASES[me].r) return;
+      CASES[me].m.push([
+        "c",
+        me == 3
+          ? "Hola Daniel, gracias por escribir. Retomo mi solicitud hoy."
+          : "Gracias, Daniel. Quedo atento.",
+      ]);
+      if (cur == me) render();
+    }, 1000);
+  }
+  function resolve() {
+    var C = CASES[cur];
+    C.r = true;
+    g("dr" + cur).hidden = true;
+    open--;
+    done++;
+    counts();
+    note("Caso resuelto: " + C.n + ".");
+    var next = [1, 2, 3].filter(function (i) {
+      return !CASES[i].r;
+    })[0];
+    if (next) pick(next);
+    else {
+      g("dpan").hidden = true;
+      g("dnone").hidden = false;
+    }
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-dc]");
+    if (b) {
+      if (b.dataset.dc == "res") resolve();
+      else pick(+b.dataset.dc);
+      return;
+    }
+    var q = e.target.closest("[data-dq]");
+    if (q) reply(q.dataset.dq);
+  });
+  g("dcf").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var i = g("dci");
+    if (i.value.trim()) {
+      reply(i.value.trim());
+      i.value = "";
+    }
+  });
+  render();
+  counts();
 })();

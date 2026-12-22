@@ -579,12 +579,21 @@
     <svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>
     Acompañamiento
   </a>
+  <a href="#notificaciones" data-s="notificaciones" data-v="a l d">
+    <svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4z"/><path d="M10 21a2 2 0 004 0"/></svg>
+    Notificaciones
+    <i class="bdg" data-v="a">3</i><i class="bdg" data-v="l">2</i><i class="bdg" data-v="d">3</i>
+  </a>
 </nav>
           <div class="rec">
             <b>Recorridos de demostración</b
             ><a href="#empresa" data-role="andres"
               >1 · Autogestión con acompañamiento</a
             ><a href="#asesor" data-role="daniel">2 · Solicitud asistida</a>
+            <b style="margin-top: 12px">Cómo accede cada rol</b>
+            <a href="#acceso" data-role="andres">Andrés · código al correo</a>
+            <a href="#acceso" data-role="laura">Laura · invitación y código</a>
+            <a href="#acceso" data-role="daniel">Daniel · cuenta corporativa</a>
           </div>
         </aside>
         <main class="mn">
@@ -653,7 +662,7 @@
           <section class="scr" id="s-empresa">
             <h1>Cuéntanos sobre tu empresa</h1>
             <p class="sub">
-              Tu avance se guarda solo. Puedes salir y retomar cuando quieras.
+              Verifica tu correo y tu avance se guarda solo. Puedes salir y retomar cuando quieras, desde cualquier dispositivo.
             </p>
             <div class="pn">
               <h3>Datos de la empresa</h3>
@@ -719,8 +728,37 @@
               >
                 <use href="#i-shield" />
               </svg>
-              Guardado automáticamente. Tu información está protegida.
+              <span id="vht">Tu avance aún no se guarda: verifica tu correo para activarlo.</span>
             </p>
+            <div class="pn" id="m-box">
+              <h3>Guarda tu avance</h3>
+              <div id="m-s1">
+                <p class="hint">Te enviamos un código de 6 dígitos al correo del representante. No necesitas contraseña.</p>
+                <small class="why" id="m-e1" hidden></small>
+                <div class="acts" style="justify-content: flex-start; margin-top: 12px">
+                  <button class="btn btn-n" data-ac="m-send">Enviar código a mi correo</button>
+                </div>
+              </div>
+              <div id="m-s2" hidden>
+                <div class="f" style="max-width: 280px">
+                  <label for="m-code">Código de 6 dígitos</label>
+                  <input id="m-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000" />
+                  <small>Lo enviamos a <b id="m-to"></b>. Demo: el código es 123456.</small>
+                  <small class="why" id="m-err" hidden></small>
+                </div>
+                <div class="acts" style="justify-content: flex-start; margin-top: 12px">
+                  <button class="btn btn-y" data-ac="m-ver">Verificar</button>
+                  <button class="btn btn-g" data-ac="m-res">Reenviar código</button>
+                  <button class="btn btn-g" data-ac="m-back">Cambiar correo</button>
+                </div>
+              </div>
+              <div id="m-s3" hidden>
+                <div class="note2" style="margin-bottom: 0">
+                  <svg class="ic"><use href="#i-check" /></svg>
+                  <p><b>Correo verificado.</b> Desde ahora tu avance queda guardado en tu cuenta. Si cierras o apagas el equipo, vuelves con un código nuevo y retomas aquí.</p>
+                </div>
+              </div>
+            </div>
             <div class="acts">
               <a class="btn btn-g" href="#elegibilidad">Atrás</a
               ><a class="btn btn-y" href="#financiacion">Continuar</a>
@@ -1026,10 +1064,13 @@
           <!-- 7. Acompañamiento -->
           <section class="scr" id="s-ayuda">
             <h1>Acompañamiento</h1>
-            <p class="sub">
+            <p class="sub" data-v="a l">
               Habla con un asesor sin perder lo que ya avanzaste.
             </p>
-            <div class="note2">
+            <p class="sub" data-v="d">
+              Atiende los casos abiertos de tus clientes con el expediente a la vista. <b>Datos de ejemplo.</b>
+            </p>
+            <div class="note2" data-v="a l">
               <svg class="ic"><use href="#i-check" /></svg>
               <p>
                 <b>Daniel ya ve tu expediente:</b> empresa registrada, 2
@@ -1037,7 +1078,59 @@
                 nada.
               </p>
             </div>
-            <div class="pn">
+            <div data-v="d">
+              <div class="kp">
+                <div class="pn"><b id="dk1">3</b><span>Casos abiertos</span></div>
+                <div class="pn"><b id="dk2">2</b><span>Esperan tu respuesta</span></div>
+                <div class="pn"><b id="dk3">1</b><span>Resueltos hoy</span></div>
+              </div>
+              <div class="pn">
+                <h3>Casos abiertos</h3>
+                <div class="dr sel" id="dr1">
+                  <div>Distribuciones del Norte · $80 M<small>Andrés Gómez · Dudas con estados financieros · hace 12 min</small></div>
+                  <span class="st wait" id="ds1">Esperando tu respuesta</span>
+                  <button class="btn btn-y" data-dc="1">Atender</button>
+                </div>
+                <div class="dr" id="dr2">
+                  <div>Textiles Andina · $120 M<small>Representante legal · Prefiere una llamada · hace 2 h</small></div>
+                  <span class="st wait" id="ds2">Esperando tu respuesta</span>
+                  <button class="btn btn-g" data-dc="2">Atender</button>
+                </div>
+                <div class="dr" id="dr3">
+                  <div>Agro Valle · $60 M<small>Seguimiento proactivo · Sin actividad hace 5 días</small></div>
+                  <span class="st" id="ds3">Sin mensajes</span>
+                  <button class="btn btn-g" data-dc="3">Atender</button>
+                </div>
+                <div class="dr" style="opacity: 0.7">
+                  <div>Ferretería El Roble · $45 M<small>Resuelto hoy · La información quedó completa</small></div>
+                  <span class="st ok">Resuelto</span>
+                </div>
+              </div>
+              <div class="pn" id="dpan">
+                <h3 id="dct">Conversación · Distribuciones del Norte</h3>
+                <div class="note2">
+                  <svg class="ic"><use href="#i-info" /></svg>
+                  <p id="dcx"></p>
+                </div>
+                <div class="chat" id="dch" aria-live="polite"></div>
+                <div class="ch" style="margin-bottom: 14px">
+                  <button data-dq="Ya revisé tu expediente, te ayudo con eso ahora.">Ya revisé tu expediente</button
+                  ><button data-dq="Te llamo en 10 minutos para resolverlo.">Te llamo en 10 minutos</button>
+                </div>
+                <form class="cf" id="dcf">
+                  <input id="dci" placeholder="Escribe tu respuesta" aria-label="Respuesta al cliente" /><button class="btn btn-y" style="padding: 12px 22px">Enviar</button>
+                </form>
+                <div class="acts">
+                  <a class="btn btn-g" href="#seguimiento">Abrir expediente</a
+                  ><button class="btn btn-g" data-dc="res">Marcar caso como resuelto</button>
+                </div>
+              </div>
+              <div class="note2" id="dnone" hidden>
+                <svg class="ic"><use href="#i-check" /></svg>
+                <p><b>No tienes casos abiertos.</b> Buen trabajo. Los nuevos aparecerán aquí.</p>
+              </div>
+            </div>
+            <div class="pn" data-v="a l">
               <div class="chat" id="ch">
                 <div class="bb">
                   Hola, soy Daniel, tu asesor. Veo que estás en la parte de
@@ -1251,6 +1344,245 @@
                   </li>
                 </ul>
               </div>
+            </div>
+          </section>
+
+          <!-- Acceso por rol -->
+          <section class="scr" id="s-acceso">
+            <!-- Andrés -->
+            <div data-v="a">
+              <h1>Ingresa para guardar o retomar tu solicitud</h1>
+              <p class="sub">Sin contraseñas. Verificamos tu correo con un código que solo llega a ti.</p>
+              <div class="ch" role="group" aria-label="Caso a simular" style="margin-bottom: 18px">
+                <button data-cs="a:ret" aria-pressed="true">Ya tengo una solicitud guardada</button
+                ><button data-cs="a:new" aria-pressed="false">Es mi primera vez</button>
+              </div>
+              <div class="pn">
+                <div id="a-s1">
+                  <div class="f" style="max-width: 360px">
+                    <label for="a-mail">Correo electrónico</label>
+                    <input id="a-mail" type="email" placeholder="andres@empresa.co" />
+                    <small class="why" id="a-e1" hidden></small>
+                  </div>
+                  <div class="acts" style="justify-content: flex-start; margin-top: 14px">
+                    <button class="btn btn-y" data-ac="a-send">Enviar código</button>
+                  </div>
+                </div>
+                <div id="a-s2" hidden>
+                  <div class="f" style="max-width: 280px">
+                    <label for="a-code">Código de 6 dígitos</label>
+                    <input id="a-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000" />
+                    <small>Lo enviamos a <b id="a-to"></b>. Demo: el código es 123456.</small>
+                    <small class="why" id="a-err" hidden></small>
+                  </div>
+                  <div class="acts" style="justify-content: flex-start; margin-top: 14px">
+                    <button class="btn btn-y" data-ac="a-ver">Verificar</button>
+                    <button class="btn btn-g" data-ac="a-res">Reenviar código</button>
+                    <button class="btn btn-g" data-ac="a-back">Cambiar correo</button>
+                  </div>
+                </div>
+                <div id="a-s3" hidden>
+                  <div id="a-ret">
+                    <div class="note2">
+                      <svg class="ic"><use href="#i-check" /></svg>
+                      <p><b>Correo verificado.</b> Encontramos una solicitud tuya en borrador.</p>
+                    </div>
+                    <div class="dr">
+                      <div>Distribuciones del Norte S.A.S. · $80 M<small>Quedaste en: necesidad de financiación · Actualizada hace 2 horas</small></div>
+                      <span class="st wait">Borrador</span>
+                      <a class="btn btn-y" href="#financiacion">Retomar solicitud</a>
+                    </div>
+                  </div>
+                  <div id="a-new" hidden>
+                    <div class="note2">
+                      <svg class="ic"><use href="#i-check" /></svg>
+                      <p><b>Correo verificado.</b> Aún no tienes solicitudes. Empecemos y tu avance quedará guardado.</p>
+                    </div>
+                    <a class="btn btn-y" href="#elegibilidad">Empezar mi solicitud</a>
+                  </div>
+                </div>
+              </div>
+              <div class="note2">
+                <svg class="ic"><use href="#i-info" /></svg>
+                <p><b>Qué hace el sistema:</b> tu correo te identifica y el código demuestra que es tuyo. Si ya tienes una solicitud, te la mostramos; si no, empiezas una. Solo puede haber una solicitud activa por empresa (NIT). Si ya existe, te indicamos cómo pedir acceso.</p>
+              </div>
+            </div>
+
+            <!-- Laura -->
+            <div data-v="l">
+              <h1>Te invitaron a colaborar</h1>
+              <p class="sub">No necesitas crear una cuenta. Verificamos que eres tú con un código.</p>
+              <div class="ch" role="group" aria-label="Caso a simular" style="margin-bottom: 18px">
+                <button data-cs="l:ok" aria-pressed="true">Invitación vigente</button
+                ><button data-cs="l:exp" aria-pressed="false">Enlace vencido</button>
+              </div>
+              <div class="pn" id="l-main">
+                <div id="l-s1">
+                  <div class="pr">
+                    <span class="av" style="background: #2ec5b6">AG</span>
+                    <div>Andrés Gómez te invitó<small>Distribuciones del Norte S.A.S. · Tu rol: contadora</small></div>
+                    <span class="st wait">Vence en 7 días</span>
+                  </div>
+                  <p class="hint" style="margin: 14px 0 8px"><b>Tus tareas:</b> estados financieros y declaración de renta. Solo verás esos documentos.</p>
+                  <div class="f" style="max-width: 360px">
+                    <label for="l-mail">Correo de la invitación</label>
+                    <input id="l-mail" type="email" value="laura@firma.co" readonly />
+                  </div>
+                  <div class="acts" style="justify-content: flex-start; margin-top: 14px">
+                    <button class="btn btn-y" data-ac="l-send">Enviar código</button>
+                  </div>
+                </div>
+                <div id="l-s2" hidden>
+                  <div class="f" style="max-width: 280px">
+                    <label for="l-code">Código de 6 dígitos</label>
+                    <input id="l-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000" />
+                    <small>Lo enviamos a <b id="l-to"></b>. Demo: el código es 123456.</small>
+                    <small class="why" id="l-err" hidden></small>
+                  </div>
+                  <div class="acts" style="justify-content: flex-start; margin-top: 14px">
+                    <button class="btn btn-y" data-ac="l-ver">Verificar</button>
+                    <button class="btn btn-g" data-ac="l-res">Reenviar código</button>
+                  </div>
+                </div>
+                <div id="l-s3" hidden>
+                  <div class="note2">
+                    <svg class="ic"><use href="#i-check" /></svg>
+                    <p><b>Listo, Laura.</b> Entras directo a tus tareas, sin registro ni contraseña.</p>
+                  </div>
+                  <a class="btn btn-y" href="#documentos">Ir a mis tareas</a>
+                </div>
+              </div>
+              <div class="pn" id="l-exp" hidden>
+                <span class="st bad">Invitación vencida</span>
+                <p style="margin: 12px 0 14px">Este enlace ya no es válido. Puedes pedirle a Andrés que te envíe una invitación nueva.</p>
+                <button class="btn btn-y" data-ac="l-req">Pedir nueva invitación</button>
+              </div>
+              <div class="note2">
+                <svg class="ic"><use href="#i-info" /></svg>
+                <p><b>Por qué el código:</b> un enlace solo no basta. Si alguien lo reenvía, otra persona podría entrar. El código llega únicamente al correo de Laura.</p>
+              </div>
+            </div>
+
+            <!-- Daniel -->
+            <div data-v="d">
+              <h1>Ingreso del asesor</h1>
+              <p class="sub">Entras con tu cuenta corporativa de Kuota. No hay otra contraseña que recordar.</p>
+              <div class="ch" role="group" aria-label="Caso a simular" style="margin-bottom: 18px">
+                <button data-cs="d:ok" aria-pressed="true">Cuenta activa</button
+                ><button data-cs="d:off" aria-pressed="false">Cuenta desactivada</button>
+              </div>
+              <div class="pn">
+                <div id="d-s1">
+                  <p style="margin-bottom: 14px">Tu rol y tus permisos los define Kuota desde tu cuenta corporativa.</p>
+                  <button class="btn btn-y" data-ac="d-sso">Ingresar con cuenta Kuota</button>
+                </div>
+                <div id="d-s2" hidden aria-live="polite"><p><b>Verificando con tu cuenta corporativa…</b></p></div>
+                <div id="d-s3" hidden>
+                  <div class="note2">
+                    <svg class="ic"><use href="#i-check" /></svg>
+                    <p><b>Acceso concedido.</b> Daniel · Asesor comercial · Rol asignado por Kuota.</p>
+                  </div>
+                  <a class="btn btn-y" href="#asesor">Ir a mis solicitudes</a>
+                </div>
+                <div id="d-s4" hidden>
+                  <span class="st bad">Sin acceso</span>
+                  <p style="margin: 12px 0 14px">Tu cuenta corporativa está desactivada, así que no puedes entrar y no se muestra ningún expediente. Contacta al área de TI.</p>
+                  <button class="btn btn-g" data-ac="d-back">Volver</button>
+                </div>
+              </div>
+              <div class="note2">
+                <svg class="ic"><use href="#i-info" /></svg>
+                <p><b>Por qué cuenta corporativa:</b> cuando un asesor deja la empresa, se desactiva su cuenta y pierde acceso a todo al instante, incluida esta plataforma.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Notificaciones -->
+          <section class="scr" id="s-notificaciones">
+            <h1>Notificaciones</h1>
+            <p class="sub">Te avisamos cuando algo necesita tu atención, para que no tengas que estar revisando la plataforma. <b>Datos de ejemplo.</b></p>
+            <div class="acts" style="justify-content: flex-end; margin: 0 0 12px">
+              <button class="btn btn-g" data-nt="read">Marcar como leídas</button>
+            </div>
+
+            <div data-v="a">
+              <div class="dr nw">
+                <div>Laura subió los estados financieros<small>Hace 1 hora · Se validan en menos de 24 horas</small></div>
+                <span class="st ok">Plataforma</span>
+                <a class="btn btn-g" href="#documentos">Ver documentos</a>
+              </div>
+              <div class="dr nw">
+                <div>Laura aún no acepta la invitación<small>Hace 2 días · Puedes reenviarla</small></div>
+                <span class="st ok">Plataforma</span>
+                <button class="btn btn-g" data-t="Invitación reenviada a Laura">Reenviar</button>
+              </div>
+              <div class="dr nw">
+                <div>Tu solicitud pasó a «En revisión»<small>Ayer · Kuota está evaluando la información</small></div>
+                <span class="st info">Correo</span>
+                <a class="btn btn-g" href="#seguimiento">Ver seguimiento</a>
+              </div>
+              <div class="dr">
+                <div>Código de verificación<small>Al ingresar o al guardar tu avance</small></div>
+                <span class="st info">Correo</span>
+                <button class="btn btn-g" data-nt="nt-a">Ver correo</button>
+              </div>
+              <div class="pn" id="nt-a" hidden>
+                <p class="hint"><b>Asunto:</b> Tu código de verificación de Kuota Business</p>
+                <p style="margin: 10px 0">Tu código es</p>
+                <p style="font-size: 1.8rem; font-weight: 800; letter-spacing: 0.25em; margin-bottom: 10px">123456</p>
+                <p class="hint">Vence en 10 minutos. Si no lo pediste, ignora este correo: sin el código nadie puede entrar a tu solicitud.</p>
+              </div>
+            </div>
+
+            <div data-v="l">
+              <div class="dr nw">
+                <div>Andrés Gómez te invitó a colaborar<small>Hace 3 días · Distribuciones del Norte S.A.S.</small></div>
+                <span class="st info">Correo</span>
+                <button class="btn btn-g" data-nt="nt-l">Ver correo</button>
+              </div>
+              <div class="pn" id="nt-l" hidden>
+                <p class="hint"><b>Asunto:</b> Andrés Gómez te invitó a colaborar en una solicitud de crédito</p>
+                <p style="margin: 10px 0">Hola Laura, Andrés Gómez (Distribuciones del Norte S.A.S.) te invitó como contadora. Solo verás y subirás los documentos que te corresponden: estados financieros y declaración de renta. Para entrar te pediremos un código que enviaremos a este correo. La invitación vence en 7 días.</p>
+                <a class="btn btn-y" href="#acceso">Aceptar invitación</a>
+              </div>
+              <div class="dr nw">
+                <div>Documento rechazado: falta una página<small>Declaración de renta · Reemplázalo para continuar</small></div>
+                <span class="st ok">Plataforma</span>
+                <a class="btn btn-g" href="#documentos">Ir a documentos</a>
+              </div>
+              <div class="dr">
+                <div>Te faltan 2 documentos<small>Recordatorio automático</small></div>
+                <span class="st info">Correo</span>
+                <a class="btn btn-g" href="#documentos">Ver mis tareas</a>
+              </div>
+              <div class="dr">
+                <div>Daniel respondió tu mensaje<small>Ayer · Acompañamiento</small></div>
+                <span class="st ok">Plataforma</span>
+                <a class="btn btn-g" href="#ayuda">Abrir chat</a>
+              </div>
+            </div>
+
+            <div data-v="d">
+              <div class="dr nw">
+                <div>Bloqueo en Distribuciones del Norte<small>Estados financieros pendientes hace 3 días</small></div>
+                <span class="st ok">Plataforma</span>
+                <a class="btn btn-g" href="#seguimiento">Retomar expediente</a>
+              </div>
+              <div class="dr nw">
+                <div>Un cliente pidió ayuda<small>Distribuciones del Norte · hace 12 minutos</small></div>
+                <span class="st ok">Plataforma</span>
+                <a class="btn btn-y" href="#ayuda">Atender</a>
+              </div>
+              <div class="dr nw">
+                <div>Agro Valle sin actividad hace 5 días<small>Conviene contactar al cliente</small></div>
+                <span class="st ok">Plataforma</span>
+                <a class="btn btn-g" href="#ayuda">Ver caso</a>
+              </div>
+            </div>
+
+            <div class="pn">
+              <h3>Cómo decidimos qué te avisamos</h3>
+              <p class="hint">Por correo: lo importante y lo que pasa cuando no estás en la plataforma. En la plataforma: lo que puedes resolver ahora. Nunca te avisamos de tareas que no son tuyas.</p>
             </div>
           </section>
         </main>

@@ -2003,3 +2003,36 @@ body.inapp #app {
     flex-direction: column;
   }
 }
+
+
+/* ---------- 12. Accesos, notificaciones y casos del asesor (nuevo) ---------- */
+[hidden] {
+  display: none !important;
+}
+.dr.sel {
+  border-color: var(--tq);
+  box-shadow: 0 0 0 3px var(--tqsoft);
+}
+.dr.nw {
+  border-left: 4px solid var(--tq);
+}
+.bdg {
+  margin-left: auto;
+  font-style: normal;
+  font-size: 0.72rem;
+  font-weight: 800;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--yl);
+  color: #13203e;
+  display: inline-grid;
+  place-items: center;
+}
+#sn a {
+  position: relative;
+}
+#m-box {
+  margin-top: 14px;
+}

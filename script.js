@@ -63,7 +63,19 @@
       daniel: "asesor",
     },
     T = document.getElementById("toast"),
-    tt;
+    tt,
+    nu = false,
+    maxR = 0,
+    ORD = [
+      "elegibilidad",
+      "empresa",
+      "financiacion",
+      "participantes",
+      "documentos",
+      "seguimiento",
+      "resultado",
+      "oferta",
+    ];
 
   function $(s, c) {
     return Array.prototype.slice.call((c || document).querySelectorAll(s));
@@ -93,6 +105,32 @@
     $(".roles button").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.dataset.r == r));
     });
+    renderLocks();
+  }
+  window.kRole = setRole;
+
+  /* Usuario nuevo: los módulos se desbloquean a medida que avanza */
+  function renderLocks() {
+    var on = nu && role == "andres";
+    B.classList.toggle("newu", on);
+    $("#sn a").forEach(function (a) {
+      if (!a.querySelector(".lock")) {
+        var s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        s.setAttribute("class", "lock");
+        s.setAttribute("viewBox", "0 0 24 24");
+        s.setAttribute("aria-hidden", "true");
+        s.innerHTML =
+          '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>';
+        a.appendChild(s);
+      }
+      var k = a.dataset.s,
+        i = ORD.indexOf(k),
+        lock = false;
+      if (on) lock = i >= 0 ? i > maxR : k == "notificaciones" ? maxR < 3 : false;
+      a.classList.toggle("lk", lock);
+      if (lock) a.setAttribute("aria-disabled", "true");
+      else a.removeAttribute("aria-disabled");
+    });
   }
 
   function go() {
@@ -108,6 +146,19 @@
       location.hash = HOME[role];
       return;
     }
+    if (role == "andres" && nu) {
+      var ix = ORD.indexOf(h);
+      if (ix >= 0) {
+        if (ix > maxR + 1) {
+          location.hash = ORD[maxR];
+          return;
+        }
+        if (ix > maxR) maxR = ix;
+      } else if (h == "notificaciones" && maxR < 3) {
+        location.hash = ORD[maxR];
+        return;
+      }
+    }
     B.classList.add("inapp");
     $(".scr").forEach(function (s) {
       s.classList.toggle("on", s.id == "s-" + h);
@@ -115,6 +166,7 @@
     $("#sn a").forEach(function (a) {
       a.classList.toggle("cur", a.dataset.s == h);
     });
+    renderLocks();
     scrollTo(0, 0);
   }
 
@@ -125,15 +177,32 @@
   document.addEventListener("click", function (e) {
     var a = e.target.closest("a"),
       b = e.target.closest("button");
+    var lk = e.target.closest("#sn a.lk");
+    if (lk) {
+      e.preventDefault();
+      toast(
+        "Esta sección se desbloquea a medida que avanzas. Completa el paso en el que estás.",
+      );
+      return;
+    }
     if (a && a.getAttribute("href") === "#solicitar") {
       e.preventDefault();
+      nu = true;
+      maxR = 0;
       setRole("andres");
       location.hash = "elegibilidad";
+      go();
       return;
+    }
+    if (a && a.dataset.nu !== undefined) {
+      nu = a.dataset.nu == "1";
+      if (nu) maxR = 0;
+      renderLocks();
     }
     if (a && a.dataset.role) setRole(a.dataset.role);
     if (!b) return;
     if (b.dataset.r) {
+      nu = false;
       setRole(b.dataset.r);
       location.hash = HOME[b.dataset.r];
       go();
@@ -145,6 +214,17 @@
       s.textContent = "En validación";
       if (w) w.remove();
       b.hidden = true;
+      var dk = d.dataset.doc;
+      if (dk)
+        $('.dr[data-doc="' + dk + '"]').forEach(function (r) {
+          var s2 = r.querySelector(".st"),
+            w2 = r.querySelector(".why"),
+            b2 = r.querySelector("button");
+          s2.className = "st info";
+          s2.textContent = "En validación";
+          if (w2) w2.remove();
+          if (b2) b2.hidden = true;
+        });
       toast("Archivo recibido. Te avisamos cuando se valide.");
     } else if (b.dataset.t) toast(b.dataset.t);
     else if (b.dataset.o) {
@@ -154,6 +234,7 @@
       $(".op").forEach(function (p) {
         p.classList.toggle("on", p.id == "o-" + b.dataset.o);
       });
+      B.classList.toggle("has-extra", b.dataset.o == "i");
     } else if (b.dataset.q) {
       say(b.dataset.q);
     } else if (
@@ -304,9 +385,12 @@
       g("vht").textContent =
         "Guardado automáticamente. Tu información está protegida.";
     if (p == "a") {
-      var r = cs.a == "ret";
-      g("a-ret").hidden = !r;
-      g("a-new").hidden = r;
+      var m = g("a-to").textContent.toLowerCase(),
+        lau = m == "laura@firma.co",
+        r = cs.a == "ret";
+      g("a-lau").hidden = !lau;
+      g("a-ret").hidden = lau || !r;
+      g("a-new").hidden = lau || r;
     }
   }
 
@@ -330,6 +414,11 @@
           return;
         }
         err(p + "-e1", "");
+        if (p == "a") {
+          var staff = /@kuota\.(co|com)$/i.test(v);
+          g("a-staff").hidden = !staff;
+          if (staff) return;
+        }
         g(p + "-to").textContent = v;
         tries[p] = 0;
         err(p + "-err", "");
@@ -378,6 +467,10 @@
 
     var s = e.target.closest("[data-cs]");
     if (s) {
+      if (s.dataset.cs == "a:new") {
+        g("a-first").click();
+        return;
+      }
       var q = s.dataset.cs.split(":");
       cs[q[0]] = q[1];
       Array.prototype.forEach.call(s.parentNode.children, function (x) {
@@ -411,6 +504,62 @@
         if (m) m.hidden = !m.hidden;
       }
     }
+  });
+
+  /* Al entrar a la pantalla de acceso, siempre se empieza de cero */
+  function resetAcc() {
+    tries = {};
+    ["a", "l", "d"].forEach(function (p) {
+      show(p, 1);
+    });
+    ["a-code", "l-code"].forEach(function (i) {
+      g(i).value = "";
+    });
+    ["a-err", "l-err", "a-e1"].forEach(function (i) {
+      err(i, "");
+    });
+    g("a-staff").hidden = true;
+  }
+  /* Ventana emergente de ingreso (fondo desenfocado) */
+  var acc = g("acc"),
+    opener = null;
+  function openLogin(r, from) {
+    if (window.kRole) window.kRole(r);
+    resetAcc();
+    if (acc.hidden) opener = from || null;
+    acc.hidden = false;
+    document.body.classList.add("modal-open");
+    var f =
+      r == "andres"
+        ? g("a-mail")
+        : r == "laura"
+          ? g("l-s1").querySelector("button")
+          : g("d-s1").querySelector("button");
+    setTimeout(function () {
+      if (f) f.focus();
+    }, 30);
+  }
+  function closeLogin() {
+    acc.hidden = true;
+    document.body.classList.remove("modal-open");
+    if (opener && opener.focus) opener.focus();
+    opener = null;
+  }
+  document.addEventListener("click", function (e) {
+    var l = e.target.closest("[data-login]");
+    if (l) {
+      e.preventDefault();
+      openLogin(l.dataset.login, l);
+      return;
+    }
+    if (e.target.closest("[data-close]") || e.target === acc) {
+      closeLogin();
+      return;
+    }
+    if (e.target.closest("#acc a[href]")) closeLogin();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key == "Escape" && !acc.hidden) closeLogin();
   });
 
   /* Casos abiertos del asesor (Acompañamiento) */

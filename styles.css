@@ -2036,3 +2036,192 @@ body.inapp #app {
 #m-box {
   margin-top: 14px;
 }
+
+.login-li {
+  display: none;
+}
+.login-li a {
+  color: var(--tqtext) !important;
+  font-weight: 700 !important;
+}
+.have {
+  margin-top: 16px;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.have a {
+  color: var(--tqtext);
+  font-weight: 700;
+}
+.hero .have {
+  color: #c9d1e3;
+}
+.hero .have a {
+  color: var(--tq);
+}
+
+/* ---------- 13. Ingreso en ventana emergente, bloqueo progresivo y ajustes de rol ---------- */
+.btn-t {
+  background: var(--tq);
+  color: #13203e;
+}
+.btn-t:hover {
+  filter: brightness(0.95);
+}
+.nav-cta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+@media (max-width: 960px) {
+  .nav .btn-in {
+    display: none !important;
+  }
+  .login-li {
+    display: block;
+  }
+}
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(19, 32, 62, 0.45);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.mcard {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  max-height: 92dvh;
+  overflow-y: auto;
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 24px;
+  padding: 30px 28px 26px;
+  box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.5);
+}
+.mcard h1 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  margin: 0 40px 6px 0;
+}
+.mcard .pn {
+  box-shadow: none;
+}
+.mx {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+body.modal-open {
+  overflow: hidden;
+}
+#sn a .lock {
+  display: none;
+  margin-left: auto;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#sn a.lk {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+#sn a.lk .lock {
+  display: block;
+}
+#sn a.lk .bdg {
+  display: none;
+}
+.extra {
+  display: none;
+}
+body.has-extra .dr.extra {
+  display: flex;
+}
+body.has-extra h3.extra {
+  display: block;
+}
+.nu-only {
+  display: none;
+}
+body.newu .dr.nu-only {
+  display: flex;
+}
+body.newu .ex {
+  display: none !important;
+}
+body.newu .bdg {
+  display: none;
+}
+
+/* ---------- 14. Ajustes móviles de las pantallas nuevas ---------- */
+@media (max-width: 960px) {
+  .nav ul li.login-li a {
+    display: flex;
+    justify-content: center;
+    background: var(--tq);
+    color: #13203e !important;
+    border-radius: 999px;
+    padding: 13px 0 !important;
+    margin-top: 10px;
+  }
+}
+@media (max-width: 639px) {
+  .scr .pn .acts {
+    position: static;
+    border-top: 0;
+    padding: 0;
+    margin-top: 16px;
+  }
+  .kp.kp3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .kp.kp3 .pn {
+    padding: 12px 6px;
+  }
+  .kp.kp3 b {
+    font-size: 1.35rem;
+  }
+  .kp.kp3 span {
+    display: block;
+    font-size: 0.72rem;
+    line-height: 1.25;
+  }
+  .modal {
+    padding: 12px;
+  }
+  .mcard {
+    padding: 24px 18px 20px;
+    border-radius: 20px;
+    max-height: 94dvh;
+  }
+  .mcard h1 {
+    font-size: 1.3rem;
+  }
+  .mcard > [data-v] > .note2 {
+    display: none;
+  }
+  .mcard .acts .btn {
+    flex: 1 1 100%;
+  }
+}
